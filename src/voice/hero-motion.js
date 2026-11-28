@@ -161,11 +161,10 @@ function streamReply() {
   })();
 }
 
-// ---------------------------------------------------------------- M6 console sheen + M7 magnetic button
+// ---------------------------------------------------------------- M6 console sheen
+// (The magnetic pull on the hero's Email button lives in pointer-fx.js with the page's other magnets.)
 function followPointer() {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const cta = hero.querySelector('.hero-action');
-  const now = { mx: 0, my: 0 };
   let px = null;
   let py = null;
   let frame = 0;
@@ -178,17 +177,6 @@ function followPointer() {
       demo.style.setProperty('--my', `${py - box.top}px`);
     }
     demo.style.setProperty('--sheen', px === null ? '0' : '1');
-
-    const button = cta.getBoundingClientRect();
-    const dx = px === null ? 0 : px - (button.left + button.width / 2);
-    const dy = py === null ? 0 : py - (button.top + button.height / 2);
-    const near = px !== null && Math.hypot(dx, dy) < Math.max(button.width, button.height) / 2 + 70;
-    now.mx += ((near ? Math.max(-10, Math.min(10, dx * 0.22)) : 0) - now.mx) * 0.16;
-    now.my += ((near ? Math.max(-8, Math.min(8, dy * 0.3)) : 0) - now.my) * 0.16;
-
-    const resting = px === null && Math.max(Math.abs(now.mx), Math.abs(now.my)) < 0.02;
-    cta.style.translate = resting ? '' : `${now.mx.toFixed(2)}px ${now.my.toFixed(2)}px`;
-    if (!resting) frame = requestAnimationFrame(step);
   };
   const wake = () => { if (!frame) frame = requestAnimationFrame(step); };
 

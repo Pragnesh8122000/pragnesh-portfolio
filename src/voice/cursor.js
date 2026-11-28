@@ -19,6 +19,7 @@ function verb(el) {
   if (el.id === 'interrupt') return 'Interrupt';
   if (el.matches('[data-sheet-open]')) return 'Open';
   if (el.matches('[data-sheet-close]')) return 'Close';
+  if (el.matches('.copy-email')) return 'Copy';
   if (el.closest('.screens-switch')) return el.getAttribute('aria-pressed') === 'true' ? '' : 'Show';
   if (el.matches('.case-toggle')) return el.getAttribute('aria-expanded') === 'true' ? 'Less' : 'More';
   if (el.matches('.theme-toggle, .menu-theme')) return 'Theme';

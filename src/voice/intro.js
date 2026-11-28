@@ -70,7 +70,7 @@ function zoomPoint(el) {
 }
 
 function revealHero() {
-  const parts = document.querySelectorAll('.hero h1, .hero .hero__lead, .hero .hero-proof, .hero .hero-actions, .hero .console');
+  const parts = document.querySelectorAll('.hero h1, .hero .hero__lead, .hero .hero-proof, .hero .hero-actions, .hero .console, .hero .hero-nums');
   parts.forEach((el, i) => el.animate(
     [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
     { duration: 800, delay: i * 90, easing: EASE, fill: 'backwards' }
