@@ -200,7 +200,13 @@ playButton.addEventListener('click', () => {
   status.textContent = '';
   demo.setAttribute('data-playing', '');
   playButton.textContent = 'Stop demo';
+  document.dispatchEvent(new CustomEvent('voice:solo', { detail: 'simulation' }));
   play(playback);
+});
+
+// The real recording (demo-player.js) started: stop talking so the two never play over each other.
+document.addEventListener('voice:solo', (event) => {
+  if (event.detail !== 'simulation' && active) finish(active);
 });
 
 interruptButton.addEventListener('click', () => {

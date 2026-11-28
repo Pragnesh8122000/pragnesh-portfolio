@@ -3,7 +3,7 @@
 //   (S1: rounded top corners and a grab handle that flatten and fade as it docks), and the one underneath dims and
 //   sinks back a little. A tall section sticks by its bottom edge, so all of it is
 //   read before it is covered.
-// J1 rail (desktop): Hello, What I built, In production, Who's talking, Your turn, on the right edge; the line fills
+// J1 rail (desktop): Hello, What I handle, What I built, In production, Who's talking, Your turn, on the right edge; the line fills
 //   with the scroll and the current chapter is named.
 // Moments, each once, when first reached: the project screens boot (M1), the work figures count up (M2), a pulse
 //   runs along each work flow (M3), the career line draws with the scroll (M4), the contact mic listens (M5).
@@ -11,7 +11,7 @@
 const root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const desk = matchMedia('(min-width: 1024px) and (min-height: 700px)');
-const chapters = ['.hero', '#projects', '#systems', '#about', '#contact'].map((s) => document.querySelector(s)).filter(Boolean);
+const chapters = ['.hero', '#craft', '#projects', '#systems', '#about', '#contact'].map((s) => document.querySelector(s)).filter(Boolean);
 const rail = document.querySelector('.journey-rail');
 const railLinks = rail ? [...rail.querySelectorAll('a')] : [];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

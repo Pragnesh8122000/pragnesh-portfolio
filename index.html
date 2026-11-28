@@ -95,10 +95,11 @@
       <nav class="journey-rail" aria-label="Page progress">
         <ol>
           <li><a href="#top" data-chapter="0" aria-label="Hello"><span class="jr-dot" aria-hidden="true"></span><span class="jr-label" aria-hidden="true">Hello</span></a></li>
-          <li><a href="#projects" data-chapter="1" aria-label="What I built"><span class="jr-dot" aria-hidden="true"></span><span class="jr-label" aria-hidden="true">What I built</span></a></li>
-          <li><a href="#systems" data-chapter="2" aria-label="In production"><span class="jr-dot" aria-hidden="true"></span><span class="jr-label" aria-hidden="true">In production</span></a></li>
-          <li><a href="#about" data-chapter="3" aria-label="Who’s talking"><span class="jr-dot" aria-hidden="true"></span><span class="jr-label" aria-hidden="true">Who’s talking</span></a></li>
-          <li><a href="#contact" data-chapter="4" aria-label="Your turn"><span class="jr-dot" aria-hidden="true"></span><span class="jr-label" aria-hidden="true">Your turn</span></a></li>
+          <li><a href="#craft" data-chapter="1" aria-label="What I handle"><span class="jr-dot" aria-hidden="true"></span><span class="jr-label" aria-hidden="true">What I handle</span></a></li>
+          <li><a href="#projects" data-chapter="2" aria-label="What I built"><span class="jr-dot" aria-hidden="true"></span><span class="jr-label" aria-hidden="true">What I built</span></a></li>
+          <li><a href="#systems" data-chapter="3" aria-label="In production"><span class="jr-dot" aria-hidden="true"></span><span class="jr-label" aria-hidden="true">In production</span></a></li>
+          <li><a href="#about" data-chapter="4" aria-label="Who’s talking"><span class="jr-dot" aria-hidden="true"></span><span class="jr-label" aria-hidden="true">Who’s talking</span></a></li>
+          <li><a href="#contact" data-chapter="5" aria-label="Your turn"><span class="jr-dot" aria-hidden="true"></span><span class="jr-label" aria-hidden="true">Your turn</span></a></li>
         </ol>
       </nav>
 
@@ -115,8 +116,9 @@
                 <li>Tracing and metrics</li>
               </ul>
               <div class="hero-actions">
-                <a class="btn primary hero-action" href="mailto:pragnesh8122000@gmail.com">Email me <span aria-hidden="true">↗</span></a>
-                <button type="button" class="btn ship-open" data-sheet-open="ship" aria-haspopup="dialog" aria-controls="ship">How I ship a voice agent <svg class="ship-open-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="4" cy="3" r="1.6"/><circle cx="4" cy="13" r="1.6"/><path d="M4 4.6v6.8M8 3h5M8 8h5M8 13h3"/><circle cx="4" cy="8" r="1.6"/></svg></button>
+                <a class="btn primary hero-action" data-magnet href="mailto:pragnesh8122000@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+                <button type="button" class="btn demo-open" data-magnet data-demo-open data-cursor="Play" aria-haspopup="dialog" aria-controls="demo-player"><span class="demo-open-dot" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5.5 3.8v8.4L12.2 8z"/></svg></span>Hear it talk <span class="demo-open-len">34 s</span></button>
+                <button type="button" class="btn ship-open" data-magnet data-sheet-open="ship" aria-haspopup="dialog" aria-controls="ship">How I ship a voice agent <svg class="ship-open-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="4" cy="3" r="1.6"/><circle cx="4" cy="13" r="1.6"/><path d="M4 4.6v6.8M8 3h5M8 8h5M8 13h3"/><circle cx="4" cy="8" r="1.6"/></svg></button>
               </div>
             </div>
 
@@ -158,6 +160,12 @@
               </div>
             </article>
           </div>
+          <ul class="hero-nums" aria-label="At a glance">
+            <li><strong>3.5+</strong><span>years of production backend work</span></li>
+            <li><strong>120K+</strong><span>leads a day through my Kafka pipeline</span></li>
+            <li><strong>10+</strong><span>services behind my API gateway</span></li>
+            <li><strong>26 ms</strong><span>server overhead per voice turn, under load</span></li>
+          </ul>
         </div>
       </section>
 
@@ -168,13 +176,54 @@
         </div>
       </section>
 
+      <section class="section craft" id="craft" aria-labelledby="craft-title" tabindex="-1">
+        <div class="wrap">
+          <p class="eyebrow">In every agent</p>
+          <h2 id="craft-title">What I handle in production</h2>
+          <p class="section-lead">The parts of a voice agent you only notice when they break, and how I handle each one.</p>
+          <ul class="craft-grid">
+            <li class="craft-tile" data-spot data-k="barge">
+              <div class="cv cv-barge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i></div>
+              <h3>Barge-in</h3>
+              <p>Talk over the agent and it stops mid-word. The words it never said are dropped from the reply.</p>
+            </li>
+            <li class="craft-tile" data-spot data-k="turn">
+              <div class="cv cv-turn" aria-hidden="true"><span class="cv-mono">silence</span><span class="cv-track"><i></i></span><span class="cv-mono cv-strong">1.6 s</span></div>
+              <h3>Turn detection</h3>
+              <p>A turn ends after 1.6 s of silence, or 2.4 s when the sentence sounds unfinished.</p>
+            </li>
+            <li class="craft-tile" data-spot data-k="fail">
+              <div class="cv cv-fail" aria-hidden="true"><span class="cv-pill cv-a">Primary</span><span class="cv-wait"><i></i></span><span class="cv-pill cv-b">Backup</span></div>
+              <h3>LLM failover</h3>
+              <p>No first token after 2 s? A backup model starts too, and whichever answers first wins.</p>
+            </li>
+            <li class="craft-tile" data-spot data-k="trace">
+              <div class="cv cv-trace" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <h3>Turn tracing</h3>
+              <p>Speech to text, end of turn, first token, first audio: every stage of every turn is timed.</p>
+            </li>
+            <li class="craft-tile" data-spot data-k="load">
+              <div class="cv cv-load" aria-hidden="true"><svg viewBox="0 0 120 32" preserveAspectRatio="none"><path pathLength="1" d="M0 26 L12 25 L24 27 L36 22 L48 24 L60 19 L72 21 L84 15 L96 18 L108 11 L120 13"/></svg><span class="cv-mono cv-strong">0 errors</span></div>
+              <h3>Load tested</h3>
+              <p>100 concurrent voice users with 0 errors, and the server adds 26 ms to a turn. Providers were mocked.</p>
+            </li>
+            <li class="craft-tile" data-spot data-k="logs">
+              <div class="cv cv-logs" aria-hidden="true"><span>{"turn":41,"ttft_ms":640}</span><span>{"turn":41,"barge_in":true}</span><span>{"turn":42,"hedged":true}</span></div>
+              <h3>Structured logs</h3>
+              <p>One JSON line per event, joined into a timeline for each voice turn, so a bad call can be replayed.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section class="section project-section" id="projects" aria-labelledby="project-title" tabindex="-1">
         <div class="wrap">
           <p class="eyebrow">Projects</p>
           <h2 id="project-title">Two products I built to learn voice and retrieval</h2>
-          <article class="bestie-card">
+          <article class="bestie-card project-card" data-spot>
             <div class="bestie-cover">
               <div class="bestie-copy">
+                <span class="project-index" aria-hidden="true">01</span>
                 <h3 id="bestie-name" class="project-head"><span class="project-name">AI Bestie<span class="visually-hidden">:</span></span> <span class="project-line">A voice companion with <em>two personalities.</em></span></h3>
                 <p class="bestie-deck">Same question, different company: what changes when you ask a friend instead of a mentor?</p>
                 <ul class="chips" aria-label="AI Bestie stack">
@@ -215,8 +264,9 @@
             </div>
           </article>
 
-          <article class="vaidya-card">
+          <article class="vaidya-card project-card" data-spot>
             <div>
+              <span class="project-index" aria-hidden="true">02</span>
               <h3 class="project-head"><span class="project-name">Vaidya Assist<span class="visually-hidden">:</span></span> <span class="project-line">From a health question to <em>a booked doctor.</em></span></h3>
               <p>
                 An AI healthcare assistant that answers health questions, helps people find doctors and books
@@ -284,7 +334,7 @@
           </p>
           <div class="work-stage">
             <div class="case-deck" id="case-deck">
-              <article id="pipeline">
+              <article id="pipeline" data-spot>
                 <p class="eyebrow case-tag"><i class="logo case-logo" style="--logo: url(/assets/icons/kafka.svg)" role="img" aria-label="Kafka"></i>Justdial</p>
                 <h3>Kafka lead pipeline</h3>
                 <strong class="metric">120K+</strong><b>leads processed daily</b>
@@ -317,7 +367,7 @@
                 </div>
                 <button type="button" class="btn case-toggle" aria-expanded="false" aria-controls="pipeline-more" hidden>View more</button>
               </article>
-              <article id="gateway">
+              <article id="gateway" data-spot>
                 <p class="eyebrow case-tag"><i class="logo case-logo" style="--logo: url(/assets/icons/nodejs.svg)" role="img" aria-label="Node.js"></i>Justdial</p>
                 <h3>Node.js API gateway</h3>
                 <strong class="metric">10+</strong><b>services on one gateway</b>
@@ -331,7 +381,7 @@
                 </div>
                 <button type="button" class="btn case-toggle" aria-expanded="false" aria-controls="gateway-more" hidden>View more</button>
               </article>
-              <article id="caching">
+              <article id="caching" data-spot>
                 <p class="eyebrow case-tag"><i class="logo case-logo" style="--logo: url(/assets/icons/redis.svg)" role="img" aria-label="Redis"></i>Justdial</p>
                 <h3>Redis caching</h3>
                 <strong class="metric">35%</strong><b>lower peak API response time</b>
@@ -348,7 +398,7 @@
                 </div>
                 <button type="button" class="btn case-toggle" aria-expanded="false" aria-controls="caching-more" hidden>View more</button>
               </article>
-              <article id="ecs">
+              <article id="ecs" data-spot>
                 <p class="eyebrow case-tag"><i class="logo case-logo" style="--logo: url(/assets/icons/aws.svg)" role="img" aria-label="AWS"></i>Mypcot Infotech</p>
                 <h3>Monolith split into 4 ECS services</h3>
                 <strong class="metric">4</strong><b>independently deployed services</b>
@@ -449,14 +499,39 @@
           <h2 id="contact-title">Have a role or project in mind?</h2>
           <p class="section-lead">Email me about a role in Bengaluru or a remote opportunity. If you’re building a voice or chat product, tell me what you want people to do with it.</p>
           <div class="actions">
-            <a class="btn primary" href="mailto:pragnesh8122000@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+            <a class="btn primary" data-magnet href="mailto:pragnesh8122000@gmail.com">Email me <span aria-hidden="true">↗</span></a>
             <a class="btn" href="https://www.linkedin.com/in/pragneshprajapati08">LinkedIn <span aria-hidden="true">↗</span></a>
             <a class="btn" href="https://github.com/Pragnesh8122000">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="footer">
-          <span>Pragnesh Prajapati</span>
-          <a class="link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <div class="closing-end">
+          <div class="talk" aria-hidden="true">
+            <div class="talk-row"><span>Let’s talk</span><i>→</i><span>Your turn</span><i>→</i><span>Let’s talk</span><i>→</i><span>Your turn</span><i>→</i></div>
+          </div>
+          <div class="reach">
+            <div class="reach-col">
+              <p class="reach-label">Email</p>
+              <div class="reach-mail">
+                <a class="reach-email" href="mailto:pragnesh8122000@gmail.com">pragnesh8122000@gmail.com</a>
+                <button type="button" class="btn copy-email" data-copy="pragnesh8122000@gmail.com" hidden>Copy</button>
+              </div>
+              <p class="copy-status" role="status"></p>
+            </div>
+            <div class="reach-col">
+              <p class="reach-label">Résumé</p>
+              <a class="link reach-resume" href="/resume.pdf">Download the PDF <span aria-hidden="true">↗</span></a>
+              <p class="reach-note">One page: roles, systems and stack.</p>
+            </div>
+            <div class="reach-col">
+              <p class="reach-label">Local time</p>
+              <p class="reach-time"><time class="local-time" hidden></time>Bengaluru, India (IST)</p>
+              <p class="reach-avail"><span class="avail-dot" aria-hidden="true"></span>Open to roles in Bengaluru or remote</p>
+            </div>
+          </div>
+          <div class="footer">
+            <span>Pragnesh Prajapati</span>
+            <a class="link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
         </div>
       </div>
     </footer>
@@ -598,6 +673,22 @@
         </footer>
       </div>
     </dialog>
+    <dialog class="demo-player" id="demo-player" aria-labelledby="demo-player-title" data-mode="modal">
+      <div class="dp-panel">
+        <header class="dp-head">
+          <p class="dp-title" id="demo-player-title"><span class="dp-orb" aria-hidden="true"></span><b>AI Bestie</b> <span class="dp-meta">Real recording, 34 s</span></p>
+          <div class="dp-tools">
+            <button type="button" class="dp-btn dp-dock" data-dp="dock" data-cursor="Shrink"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2" y="3" width="12" height="10" rx="1.5"/><rect x="8" y="8" width="4.5" height="3.5" rx=".6" class="fill"/></svg><span class="dp-long">Keep playing while I scroll</span><span class="dp-short">Mini player</span></button>
+            <button type="button" class="dp-btn dp-icon" data-dp="expand" data-cursor="Expand" aria-label="Back to full size" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button>
+            <button type="button" class="dp-btn dp-icon" data-dp="close" data-cursor="Close" aria-label="Close the demo"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+          </div>
+        </header>
+        <div class="dp-frame">
+          <video class="dp-video" controls playsinline preload="none" width="1280" height="784" aria-describedby="demo-player-note"></video>
+        </div>
+        <p class="dp-note" id="demo-player-note">A typed interview-prep question, then a spoken follow-up in the same conversation. Chrome speech recognition, Gemini and Fish Audio.</p>
+      </div>
+    </dialog>
     <script type="module" src="/assets/taste/motion/motion.js"></script>
     <script type="module" src="/src/voice/theme.js"></script>
     <script type="module" src="/src/voice/navigation.js"></script>
@@ -609,5 +700,9 @@
     <script type="module" src="/src/voice/ship.js"></script>
     <script type="module" src="/src/voice/journey.js"></script>
     <script type="module" src="/src/voice/cursor.js"></script>
+    <script type="module" src="/src/voice/pointer-fx.js"></script>
+    <script type="module" src="/src/voice/craft.js"></script>
+    <script type="module" src="/src/voice/reach.js"></script>
+    <script type="module" src="/src/voice/demo-player.js"></script>
   </body>
 </html>
