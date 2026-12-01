@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "pragnesh-portfolio-seven.vercel.app" }],
+      "destination": "https://www.pragneshprajapati.com/:path*",
+      "permanent": true
+    }
+  ]
+}
