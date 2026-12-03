@@ -1,4 +1,4 @@
-// The real AI Bestie recording (34 s, with sound). "Hear it talk" in the hero opens it in a modal <dialog> and
+// The real AI Bestie recording (28 s, with sound). "Hear it talk" in the hero opens it in a modal <dialog> and
 // starts it. "Keep playing while I scroll" turns the same dialog into a small non-modal player docked in the
 // corner, so the video carries on while the visitor reads; the expand button brings it back to full size.
 // Nothing is fetched until the first click (no src or poster in the markup). Only one voice plays at a time:
