@@ -58,9 +58,23 @@ function placeIndicator() {
   const show = currentLink && !mobile.matches;
   indicator.style.setProperty('--o', show ? '1' : '0');
   if (!show) return;
-  indicator.style.setProperty('--x', `${currentLink.offsetLeft}px`);
-  indicator.style.setProperty('--w', `${currentLink.offsetWidth}px`);
+  const x = currentLink.offsetLeft;
+  const w = currentLink.offsetWidth;
+  indicator.style.setProperty('--x', `${x}px`);
+  indicator.style.setProperty('--w', `${w}px`);
+  // I6 stretchy pill: it reaches toward the new link first, further the further it travels, then settles to that word.
+  if (lastPlace && Math.abs(x - lastPlace.x) > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches && indicator.animate) {
+    const from = lastPlace;
+    const reach = x > from.x
+      ? { transform: `translateX(${from.x}px)`, width: `${x + w - from.x}px` }
+      : { transform: `translateX(${x}px)`, width: `${from.x + from.w - x}px` };
+    indicator.animate(
+      [{ transform: `translateX(${from.x}px)`, width: `${from.w}px` }, { ...reach, offset: 0.45 }, { transform: `translateX(${x}px)`, width: `${w}px` }],
+      { duration: Math.min(700, 260 + Math.abs(x - from.x) * 0.6), easing: 'cubic-bezier(.3, .8, .2, 1)' });
+  }
+  lastPlace = { x, w };
 }
+let lastPlace;
 
 // The header's Email button appears once the hero's own one has scrolled away, so the main action is always in reach.
 const heroAction = document.querySelector('.hero-action');
