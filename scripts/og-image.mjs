@@ -1,4 +1,4 @@
-// Renders the social previews (public/og.png for /engineering, public/og-voice.png for the home page, 1200x630)
+// Renders the social previews (public/og.png for /engineering, public/og-voice-v2.png for the home page, 1200x630)
 // and the iOS home-screen icon
 // (public/apple-touch-icon.png, 180x180) from HTML so they match the site's palette.
 // Usage: node scripts/og-image.mjs   (set CHROME_PATH if Playwright's browser is not installed)
@@ -67,7 +67,7 @@ const ogVoice = `<!doctype html><html><head><style>
 </style></head><body>
   <div>
     <p class="k">Pragnesh Prajapati · Bengaluru</p>
-    <h1>Voice agents and chatbots, <em>built for production.</em></h1>
+    <h1>I ship voice AI products <em>to production.</em></h1>
     <ul><li>Barge-in</li><li>Turn detection</li><li>LLM failover</li><li>Tracing and metrics</li></ul>
   </div>
   <div class="card"><b>Turn trace</b>${stages.map(([n, s, w]) => `<div class="row"><span>${n}</span><span class="t"><i style="left:${s}%;width:${w}%"></i></span></div>`).join('')}</div>
@@ -81,10 +81,10 @@ await page.screenshot({ path: 'public/og.png' });
 
 await page.setContent(ogVoice);
 await page.evaluate(() => document.fonts.ready);
-await page.screenshot({ path: 'public/og-voice.png' });
+await page.screenshot({ path: 'public/og-voice-v2.png' });
 
 await page.setViewportSize({ width: 180, height: 180 });
 await page.setContent(`<body style="margin:0;background:#14161C">${favicon.replace('<svg ', '<svg width="180" height="180" ')}</body>`);
 await page.screenshot({ path: 'public/apple-touch-icon.png' });
 await browser.close();
-console.log('Wrote public/og.png, public/og-voice.png and public/apple-touch-icon.png');
+console.log('Wrote public/og.png, public/og-voice-v2.png and public/apple-touch-icon.png');
