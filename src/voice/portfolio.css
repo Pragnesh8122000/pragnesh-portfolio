@@ -1527,6 +1527,8 @@ html.hero-fx .hero-action span { display: inline-block; animation: cta-nudge 2.6
   border-radius: 18px;
   background: var(--surface);
 }
+/* three cases: the first, with the most detail, takes the full row so no cell is left empty */
+.case-deck article:first-child { grid-column: 1 / -1; }
 .case-tag { display: flex; align-items: center; gap: 10px; }
 .case-logo { flex: 0 0 22px; height: 22px; }
 /* the figures stay below the h1 at every width */
