@@ -210,10 +210,10 @@ export const delivery = {
     id: 'migration',
     header: 'Monolith to microservices',
     title: 'One monolith, split into 4 services.',
-    body: 'I led the migration of a monolithic application to microservices on AWS ECS, working in a four-person team, with SQS and SNS carrying messages between the services.',
+    body: 'I worked on the migration of a monolithic application to microservices on AWS ECS, in a four-person team, with SQS and SNS carrying messages between the services.',
     metric: { value: '4', label: 'Independent services' },
     details: [
-      { label: 'Team', text: 'Four engineers; I led the migration.' },
+      { label: 'Team', text: 'Four engineers; I worked on the migration.' },
       { label: 'Result', text: 'Independent deployments and better service isolation.' }
     ],
     diagram: {
@@ -309,7 +309,7 @@ export const caseStudies = {
         },
         {
           label: 'My part',
-          text: 'I worked with a third-party consultant to design the target architecture from the start, and led a four-person team through the migration. We built it around a shared database and the saga pattern.',
+          text: 'I worked with a third-party consultant to design the target architecture from the start, and worked on the migration in a four-person team. We built it around a shared database and the saga pattern.',
           todo: 'Confirm the messaging layer: the resume says SQS/SNS, your note says a Kafka pipeline.'
         },
         { label: 'Tradeoff', todo: 'One tradeoff, e.g. why a shared database instead of one per service.' },
@@ -437,7 +437,7 @@ export const experience = {
       dates: 'May 2024 to Dec 2025',
      // badge: 'Employee of the Month',
       highlights: [
-        'Led the monolith-to-microservices migration on AWS ECS.',
+        'Worked on the monolith-to-microservices migration on AWS ECS.',
         'Set up zero-downtime releases and CI/CD pipelines.',
         'Built REST and GraphQL APIs and a real-time emergency dispatch system.'
       ]
