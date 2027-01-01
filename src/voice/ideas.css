@@ -81,7 +81,7 @@
   background: var(--surface);
 }
 .avail-card p { flex: 1 1 220px; color: var(--muted); font-size: 15px; line-height: 1.45; }
-.avail-card b { color: var(--ink); font-weight: 650; }
+.avail-card b { display: block; color: var(--ink); font-weight: 650; text-wrap: balance; }
 .avail-bars { display: inline-flex; align-items: center; gap: 3px; height: 22px; color: var(--action); }
 .avail-bars i { width: 5px; height: 12px; border-radius: 3px; background: currentColor; }
 .avail-bars i:nth-child(2) { height: 20px; }
