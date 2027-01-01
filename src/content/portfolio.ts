@@ -83,7 +83,7 @@ export const hero = {
   secondaryAction: { label: 'View resume', link: 'resume' as LinkKey },
   identity: 'Pragnesh Prajapati',
   identityRole: 'SDE 1 at Justdial',
-  openTo: { label: 'Open to backend roles', href: '#contact' },
+  openTo: { label: 'Open to AI engineer and AI full-stack engineer roles', href: '#contact' },
   proof: [
     { value: '10+', label: 'services on my gateway · Justdial' },
     { value: '120K+', label: 'leads a day through my Kafka pipeline · Justdial' },
@@ -469,11 +469,11 @@ export const contact = {
   id: 'contact',
   eyebrow: 'Next request',
   headline: { primary: "Let's build", accent: 'what comes next.' },
-  roles: ['Backend Engineer', 'SDE 2', 'Senior Backend Engineer', 'Node.js Engineer'],
+  roles: ['AI engineer', 'AI full-stack engineer'],
   location: 'in Bengaluru or remote',
   lookingFor:
-    "I'm looking for backend engineering roles where I can use my experience to ship products and web applications people find useful, while going deeper into system design and microservices.",
-  primaryAction: { label: 'Discuss a backend role', key: 'email' as LinkKey },
+    "I'm looking for AI engineer and AI full-stack engineer roles where I can use my experience to ship products and web applications people find useful, while going deeper into system design and microservices.",
+  primaryAction: { label: 'Discuss an AI role', key: 'email' as LinkKey },
   actions: [
     { label: 'GitHub', key: 'github' as LinkKey },
     { label: 'LinkedIn', key: 'linkedin' as LinkKey }
